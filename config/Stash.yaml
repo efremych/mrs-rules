@@ -250,5 +250,6 @@ rules:
   - RULE-SET,speedtest@domain,Speedtest
   - RULE-SET,linkedin@domain,LinkedIn
   - RULE-SET,discord@domain,Discord
+  - OR,((RULE-SET,google@domain),(RULE-SET,google@ipcidr)),Google
   #DIRECT
   - MATCH,DIRECT
