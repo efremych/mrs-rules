@@ -1,4 +1,4 @@
-# Version: 2026-12-19-v5
+# Version: 2026-12-19-v6
 # TUN — рекомендуется прописать (даже если включаешь в UI)
 tun:
   enable: true
@@ -214,9 +214,12 @@ rules:
   #DIRECT
   - AND,((RULE-SET,check_ip@domain),(NOT,((DOMAIN-SUFFIX,ipinfo.io)))),Check_IP
   - RULE-SET,yandex@domain,Yandex
-  #DIRECT_CDN
+  #Apple
   - DOMAIN-REGEX,^.*smp-device.*\.apple\.com$,Apple_Wallet
-  - DOMAIN-SUFFIX,icloud.com,Apple_iCloud #Akamai
+  - DOMAIN-SUFFIX,apple-cloudkit.com,Apple_iCloud
+  - DOMAIN-SUFFIX,icloud.com,Apple_iCloud
+  #DIRECT_CDN
+  - RULE-SET,playstation@domain,PS4 #Amazon
   - RULE-SET,binance@domain,Binance #Amazon
   - OR,((DOMAIN-SUFFIX,gql.twitch.tv),(DOMAIN-SUFFIX,usher.ttvnw.net)),Twitch_HQ # Разблокировка высокого качества на Twitch.tv (может вызвать рекламу)
   - RULE-SET,twitch@domain,Twitch #Amazon
