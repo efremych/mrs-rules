@@ -1,4 +1,5 @@
 # Version: 2026-12-19-v7
+mode: rule
 # TUN — рекомендуется прописать (даже если включаешь в UI)
 tun:
   enable: true
