@@ -93,6 +93,10 @@ proxy-groups:
     type: select
     icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/dropbox.png
     proxies: [Заблок. сервисы, DIRECT]
+  - name: Google
+    type: select
+    icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/google.png
+    proxies: [DIRECT, Заблок. сервисы]
   - name: Google-ads
     type: select
     icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/google-shopping.png
@@ -164,6 +168,8 @@ rule-providers:
   check_ip@domain: {<<: *domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/category-ip-geo-detect.mrs'}
   discord@domain: {<<: *domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/discord.mrs'}
   dropbox@domain: {<<: *domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/dropbox.mrs'}
+  google@domain: { <<: *domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/google.mrs' }
+  google@ipcidr: { <<: *ipcidr, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geoip/google.mrs' }
   linkedin@domain: {<<: *domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/linkedin.mrs'}
   meta@domain: {<<: *domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/meta.mrs'}
   meta@ipcidr: {<<: *ipcidr, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geoip/facebook.mrs'}
@@ -249,5 +255,6 @@ rules:
   - RULE-SET,speedtest@domain,Speedtest
   - RULE-SET,linkedin@domain,LinkedIn
   - RULE-SET,discord@domain,Discord
+  - OR,((RULE-SET,google@domain),(RULE-SET,google@ipcidr)),Google
   #DIRECT
   - MATCH,DIRECT
