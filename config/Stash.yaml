@@ -218,6 +218,7 @@ rules:
   - DOMAIN-REGEX,^.*smp-device.*\.apple\.com$,Apple_Wallet
   - DOMAIN-SUFFIX,apple-cloudkit.com,Apple_iCloud
   - DOMAIN-SUFFIX,icloud.com,Apple_iCloud
+  - IP-CIDR,17.248.214.0/24,Apple_iCloud,no-resolve
   #DIRECT_CDN
   - RULE-SET,playstation@domain,PS4 #Amazon
   - RULE-SET,binance@domain,Binance #Amazon
