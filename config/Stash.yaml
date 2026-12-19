@@ -220,7 +220,6 @@ rules:
   - DOMAIN-SUFFIX,icloud.com,Apple_iCloud
   - IP-CIDR,17.248.214.0/24,Apple_iCloud
   #DIRECT_CDN
-  - RULE-SET,playstation@domain,PS4 #Amazon
   - RULE-SET,binance@domain,Binance #Amazon
   - OR,((DOMAIN-SUFFIX,gql.twitch.tv),(DOMAIN-SUFFIX,usher.ttvnw.net)),Twitch_HQ # Разблокировка высокого качества на Twitch.tv (может вызвать рекламу)
   - RULE-SET,twitch@domain,Twitch #Amazon
